@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Balance - Treino, Saúde e Bem-Estar</title>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.4.1/dist/flowbite.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            'primary-dark': '#0d1117', /* Mais escuro, quase preto */
+            'secondary-dark': '#161b22', /* Um pouco mais claro que o primary */
+            'accent-blue': '#0a84ff', /* Azul vibrante */
+            'accent-green': '#30d158', /* Verde vibrante */
+            'text-light': '#c9d1d9', /* Texto claro */
+            'text-lighter': '#8b949e', /* Texto mais claro */
+            'gradient-dark-start': '#0d1117', /* Início do gradiente escuro */
+            'gradient-dark-end': '#1a202c',   /* Fim do gradiente escuro */
+          },
+          animation: {
+            // Novas animações para scroll
+            slideInBottom: 'slideInBottom 0.8s ease-out forwards',
+            zoomIn: 'zoomIn 0.8s ease-out forwards',
+            fadeIn: 'fadeIn 0.8s ease-out forwards',
+            pulseButton: 'pulseButton 1.5s infinite',
+            ripple: 'ripple 0.6s linear',
+          },
+          keyframes: {
+            slideInBottom: {
+              '0%': { opacity: '0', transform: 'translateY(50px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            zoomIn: {
+              '0%': { opacity: '0', transform: 'scale(0.8)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            pulseButton: {
+                '0%, 100%': { transform: 'scale(1)' },
+                '50%': { transform: 'scale(1.05)' },
+            },
+            ripple: {
+                '0%': { transform: 'scale(0)', opacity: '1' },
+                '100%': { transform: 'scale(1)', opacity: '0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Importações do CSS fornecido */
+    @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
+    /* Poppins já importado no HTML */
+
+    /* Regras globais */
+    * {
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #000; /* Fundo mais escuro */
+      color: #c9d1d9; /* Cor de texto padrão */
+      overflow-x: hidden; /* Evita scroll horizontal */
+    }
+
+    html {
+      scroll-behavior: smooth; /* Scroll suave padrão para links */
+    }
+
+    /* Estilizando a barra de rolagem para WebKit-based browsers */
+    ::-webkit-scrollbar {
+      width: 12px; /* Largura da barra de rolagem, ajustado para ser mais discreto */
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1a202c; /* Cor do fundo da barra de rolagem, escuro */
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #0a84ff, #30d158); /* Gradiente mais consistente com a paleta */
+      border-radius: 10px;
+      border: 2px solid #0d1117; /* Borda ao redor do polegar, mais escura */
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #007aff, #24b04d); /* Gradiente mais escuro quando hover */
+    }
+
+    /* Estilizando a barra de rolagem para Firefox */
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #0a84ff #1a202c; /* Cor do polegar e do fundo */
+    }
+
+    /* Padding para o conteúdo principal, considerando a altura da navbar fixa */
+    /* Calculado com base na altura padrão da navbar Flowbite (aprox. 64px) */
+    .spacer-for-fixed-header {
+      padding-top: 64px; /* Apenas altura da navbar no mobile/sem shining text */
+    }
+    @media (min-width: 768px) { /* Em telas maiores, se o shining-text voltasse, ajustaria aqui */
+        .spacer-for-fixed-header {
+            padding-top: 64px; /* Navbar ainda top: 0, sem shining text */
+        }
+    }
+
+    /* Navbar fixa no topo */
+    nav.fixed {
+      top: 0;
+      width: 100%;
+      z-index: 50;
+    }
+
+    /* Animações de aparição ao scroll */
+    .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        will-change: opacity, transform;
+    }
+    .animate-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Atrasos para elementos internos */
+    .animate-on-scroll .delay-100 { transition-delay: 0.1s; }
+    .animate-on-scroll .delay-200 { transition-delay: 0.2s; }
+    .animate-on-scroll .delay-300 { transition-delay: 0.3s; }
+    .animate-on-scroll .delay-400 { transition-delay: 0.4s; }
+    .animate-on-scroll .delay-500 { transition-delay: 0.5s; }
+    .animate-on-scroll .delay-550 { transition-delay: 0.55s; }
+    .animate-on-scroll .delay-600 { transition-delay: 0.6s; }
+    .animate-on-scroll .delay-700 { transition-delay: 0.7s; }
+    .animate-on-scroll .delay-800 { transition-delay: 0.8s; }
+
+    /* Efeito de ripple para botões */
+    .ripple-effect {
+        position: relative;
+        overflow: hidden;
+        transform: translate3d(0, 0, 0);
+    }
+    .ripple-effect:after {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+        background-repeat: no-repeat;
+        background-position: 50%;
+        transform: scale(10, 10);
+        opacity: 0;
+        transition: transform .5s, opacity 1s;
+    }
+    .ripple-effect:active:after {
+        transform: scale(0, 0);
+        opacity: .2;
+        transition: 0s;
+    }
+
+    /* Botões flutuantes */
+    #botaoTopo {
+      display: none; /* Oculto por padrão */
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 99;
+      background-color: #0a84ff; /* Azul vibrante */
+      color: white;
+      border: none;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.6rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    #botaoTopo:hover {
+      background-color: #007aff; /* Azul mais escuro para o hover */
+      transform: translateY(-5px);
+    }
+
+    #botaoWhatsapp {
+      position: fixed;
+      bottom: 85px; /* Posição acima do "voltar ao topo" */
+      left: 20px; /* Alinhado à esquerda */
+      z-index: 99;
+      background-color: #30d158; /* Verde WhatsApp vibrante */
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    #botaoWhatsapp:hover {
+      background-color: #24b04d;
+      transform: translateY(-5px);
+    }
+    #botaoWhatsapp i {
+      font-size: 1.6rem; /* Tamanho do ícone */
+      color: white;
+    }
+
+    /* Títulos de Seção */
+    .section-title {
+        position: relative;
+        padding-bottom: 15px; /* Espaço para o underline */
+        margin-bottom: 3rem;
+    }
+    .section-title::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: 80px; /* Underline mais largo */
+        height: 5px; /* Underline mais grosso */
+        background-color: #0a84ff;
+        border-radius: 3px;
+        box-shadow: 0 0 10px rgba(10, 132, 255, 0.7); /* Brilho no underline */
+    }
+
+    /* Efeito Parallax no Carousel (apenas simulado com text overlay) */
+    .parallax-bg {
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    /* Animação para cards */
+    .card-hover-effect {
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+    }
+    .card-hover-effect:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+        border-color: #0a84ff;
+    }
+
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="bg-primary-dark border-b border-gray-800 fixed top-0 left-0 w-full z-50 shadow-xl transition-all duration-300">
+      <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+        <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+          <img src="/static/img/Logo.png" class="h-10" alt="Logo Life Balance" />
+          <span class="self-center text-3xl md:text-4xl font-extrabold whitespace-nowrap text-accent-blue tracking-tight">Life Balance</span>
+        </a>
+        <button data-collapse-toggle="navbar-default" type="button"
+          class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-600"
+          aria-controls="navbar-default" aria-expanded="false">
+          <span class="sr-only">Abrir menu principal</span>
+          <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M1 1h15M1 7h15M1 13h15" />
+          </svg>
+        </button>
+        <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+          <ul
+            class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-700 rounded-lg bg-primary-dark md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0">
+            <li>
+              <a href="#home"
+                class="block py-2 px-3 text-white bg-accent-blue rounded md:bg-transparent md:text-accent-blue md:p-0 hover:text-accent-blue-lighter transition-colors duration-200"
+                aria-current="page">Início</a>
+            </li>
+            <li>
+              <a href="#about"
+                class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:border-0 md:hover:text-accent-blue md:p-0 transition-colors duration-200">Sobre</a>
+            </li>
+            <li>
+              <a href="#services"
+                class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:border-0 md:hover:text-accent-blue md:p-0 transition-colors duration-200">Serviços</a>
+            </li>
+            <li>
+              <a href="#pricing"
+                class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:border-0 md:hover:text-accent-blue md:p-0 transition-colors duration-200">Preços</a>
+            </li>
+             <li>
+              <a href="#testimonials"
+                class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:border-0 md:hover:text-accent-blue md:p-0 transition-colors duration-200">Depoimentos</a>
+            </li>
+            <li>
+              <a href="#contact"
+                class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:border-0 md:hover:text-accent-blue md:p-0 transition-colors duration-200">Contato</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="spacer-for-fixed-header"></div> 
+    
+    <section id="home" class="mt-5 animate-on-scroll">
+      <div id="default-carousel" class="relative w-full" data-carousel="slide">
+        <div class="relative h-72 overflow-hidden rounded-lg md:h-[550px] shadow-2xl">
+          <div class="hidden duration-700 ease-in-out" data-carousel-item>
+             <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4">
+                <div class="text-center text-white max-w-3xl mx-auto">
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4 leading-tight drop-shadow-lg animate-slideInBottom delay-100">Alcance seu <span class="text-accent-blue">Melhor</span> com Life Balance</h2>
+                    <p class="text-base sm:text-lg md:text-xl text-text-lighter mb-10 drop-shadow-md animate-slideInBottom delay-200">
+                        Sua jornada para a saúde, bem-estar e transformação física começa aqui.
+                    </p>
+                    <a href="https://wa.me/13996656590"
+                        class="inline-flex justify-center items-center py-3 px-6 text-lg md:text-xl font-bold text-center text-white rounded-full bg-accent-blue hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition-all duration-300 ease-in-out ripple-effect animate-zoomIn delay-300"
+                        target="_blank">
+                        Quero começar agora! <i class="bi bi-arrow-right-circle-fill ml-3 text-lg md:text-xl"></i>
+                    </a>
+                </div>
+            </div>
+          </div>
+          <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4">
+                <div class="text-center text-white max-w-3xl mx-auto">
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4 leading-tight drop-shadow-lg animate-slideInBottom delay-100">Treino <span class="text-accent-blue">Funcional</span> e Resultados</h2>
+                    <p class="text-base sm:text-lg md:text-xl text-text-lighter mb-10 drop-shadow-md animate-slideInBottom delay-200">
+                        Aulas dinâmicas que melhoram sua coordenação, resistência e força de forma integrada.
+                    </p>
+                    <a href="#services"
+                        class="inline-flex justify-center items-center py-3 px-6 text-lg md:text-xl font-bold text-center text-white rounded-full border border-white hover:bg-white hover:text-primary-dark focus:ring-4 focus:ring-gray-300 transition-all duration-300 ease-in-out ripple-effect animate-zoomIn delay-300">
+                        Conheça o Funcional <i class="bi bi-arrow-right-circle-fill ml-3 text-lg md:text-xl"></i>
+                    </a>
+                </div>
+            </div>
+          </div>
+          <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4">
+                <div class="text-center text-white max-w-3xl mx-auto">
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4 leading-tight drop-shadow-lg animate-slideInBottom delay-100">Energia e Diversão nos <span class="text-accent-blue">Ritmos</span></h2>
+                    <p class="text-base sm:text-lg md:text-xl text-text-lighter mb-10 drop-shadow-md animate-slideInBottom delay-200">
+                        Queime calorias e divirta-se com nossas aulas de dança contagiantes.
+                    </p>
+                    <a href="#services"
+                        class="inline-flex justify-center items-center py-3 px-6 text-lg md:text-xl font-bold text-center text-white rounded-full border border-white hover:bg-white hover:text-primary-dark focus:ring-4 focus:ring-gray-300 transition-all duration-300 ease-in-out ripple-effect animate-zoomIn delay-300">
+                        Explore os Ritmos <i class="bi bi-arrow-right-circle-fill ml-3 text-lg md:text-xl"></i>
+                    </a>
+                </div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute z-30 flex -translate-x-1/2 bottom-8 left-1/2 space-x-3 rtl:space-x-reverse">
+          <button type="button" class="w-3 h-3 rounded-full bg-white/70 hover:bg-white transition-colors duration-200" aria-current="true" aria-label="Slide 1" data-carousel-slide-to="0"></button>
+          <button type="button" class="w-3 h-3 rounded-full bg-white/70 hover:bg-white transition-colors duration-200" aria-current="false" aria-label="Slide 2" data-carousel-slide-to="1"></button>
+          <button type="button" class="w-3 h-3 rounded-full bg-white/70 hover:bg-white transition-colors duration-200" aria-current="false" aria-label="Slide 3" data-carousel-slide-to="2"></button>
+        </div>
+        <button type="button"
+          class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+          data-carousel-prev>
+          <span
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/20 dark:bg-gray-800/20 group-hover:bg-white/40 dark:group-hover:bg-gray-800/40 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none transition-all duration-300">
+            <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M5 1 1 5l4 4" />
+            </svg>
+            <span class="sr-only">Anterior</span>
+          </span>
+        </button>
+        <button type="button"
+          class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+          data-carousel-next>
+          <span
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/20 dark:bg-gray-800/20 group-hover:bg-white/40 dark:group-hover:bg-gray-800/40 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none transition-all duration-300">
+            <svg class="w-4 h-4 text-white dark:text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+              fill="none" viewBox="0 0 6 10">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M1 1l4 4-4 4" />
+            </svg>
+            <span class="sr-only">Próximo</span>
+          </span>
+        </button>
+      </div>
+
+      <section class="bg-primary-dark py-16 px-4 mx-auto max-w-screen-xl text-center">
+        <h1
+          class="mb-6 text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-none text-white animate-slideInBottom">
+          Sua Jornada de <span class="text-accent-blue">Transformação</span> Começa Aqui.</h1>
+        <p class="mb-10 text-base sm:text-lg lg:text-xl font-normal text-text-lighter sm:px-16 lg:px-48 animate-slideInBottom delay-100">
+          "Faça o que tem que ser feito | Tome uma decisão irreversível e não pense mais nela."</p>
+        <div class="flex flex-col space-y-5 sm:flex-row sm:justify-center sm:space-y-0 animate-slideInBottom delay-200">
+          <a href="https://wa.me/13996656590"
+            class="inline-flex justify-center items-center py-3 px-6 text-base sm:text-lg font-bold text-center text-white rounded-full bg-accent-blue hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition-all duration-300 ease-in-out ripple-effect shadow-lg hover:shadow-xl"
+            target="_blank">
+            Quero começar <i class="bi bi-arrow-right-circle-fill ml-3"></i>
+          </a>
+          <a href="#about"
+            class="py-3 px-6 sm:ms-4 text-base sm:text-lg font-bold text-gray-300 focus:outline-none rounded-full border border-gray-700 hover:bg-gray-700 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-700 transition-all duration-300 ease-in-out ripple-effect shadow-lg hover:shadow-xl">
+            Saiba mais sobre a academia
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <section id="about" class="py-20 px-4 bg-secondary-dark animate-on-scroll">
+      <div class="max-w-screen-lg mx-auto text-center">
+        <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4 section-title animate-slideInBottom">Sobre Nós</h2>
+        <p class="mt-8 text-base sm:text-lg leading-relaxed text-text-light animate-slideInBottom delay-200">
+          Na <strong>Life Balance</strong>, nosso objetivo é promover a <strong>saúde e o bem-estar</strong> de forma integral,
+          oferecendo serviços personalizados para ajudá-lo a encontrar o equilíbrio perfeito em sua vida.
+          Nossa equipe de <strong>profissionais altamente qualificados</strong> é dedicada a fornecer
+          soluções eficazes e inovadoras para atender às suas necessidades e objetivos individuais.
+          Acreditamos que o bem-estar é uma jornada, e estamos aqui para guiá-lo a cada passo.
+        </p>
+      </div>
+    </section>
+
+    <section id="services" class="py-20 px-4 bg-gradient-to-br-custom from-primary-dark to-secondary-dark animate-on-scroll">
+      <div class="max-w-screen-xl mx-auto text-center">
+        <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4 section-title animate-slideInBottom">Nossos Serviços</h2>
+        <p class="text-base sm:text-xl text-text-lighter mb-16 animate-slideInBottom delay-200">Oferecemos uma gama completa de serviços para sua jornada fitness e bem-estar.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div class="bg-secondary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect animate-zoomIn delay-200">
+            <h3 class="text-2xl sm:text-3xl font-semibold text-accent-blue mb-4 flex items-center"><i class="bi bi-person-arms-up text-4xl mr-3"></i>Musculação</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Treinamentos completos para força e resistência, com acompanhamento de nossos professores especializados para maximizar seus resultados.</p>
+          </div>
+          <div class="bg-secondary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect animate-zoomIn delay-300">
+            <h3 class="text-2xl sm:text-3xl font-semibold text-accent-blue mb-4 flex items-center"><i class="bi bi-grid-fill text-4xl mr-3"></i>Funcional</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Aulas dinâmicas em grupo que melhoram sua coordenação, resistência, flexibilidade e força de maneira divertida e eficiente.</p>
+          </div>
+          <div class="bg-secondary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect animate-zoomIn delay-400">
+            <h3 class="text-2xl sm:text-3xl font-semibold text-accent-blue mb-4 flex items-center"><i class="bi bi-fire text-4xl mr-3"></i>Ritmos (Dança)</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Aulas de dança animadas e contagiantes para treinar o corpo e se divertir ao mesmo tempo, ideais para liberar o estresse (quartas e sábados).</p>
+          </div>
+          <div class="bg-secondary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect animate-zoomIn delay-200">
+            <h3 class="text-2xl sm:text-3xl font-semibold text-accent-blue mb-4 flex items-center"><i class="bi bi-calendar-event-fill text-4xl mr-3"></i>Aulões Finais de Semana</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Eventos especiais com treinamentos intensos e motivadores nos finais de semana, abertos para todos os níveis de condicionamento físico.</p>
+          </div>
+          <div class="bg-secondary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect animate-zoomIn delay-300">
+            <h3 class="text-2xl sm:text-3xl font-semibold text-accent-blue mb-4 flex items-center"><i class="bi bi-patch-check-fill text-4xl mr-3"></i>Parcerias com Apps</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Aceitamos benefícios de academias como <strong>WellHub, TotalPass e GuruPass</strong>, facilitando seu acesso a todos os nossos serviços.</p>
+          </div>
+          <div class="bg-secondary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect animate-zoomIn delay-400">
+            <h3 class="text-2xl sm:text-3xl font-semibold text-accent-blue mb-4 flex items-center"><i class="bi bi-app-indicator text-4xl mr-3"></i>Aplicativo Next Fit</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Tenha seus treinos personalizados na palma da sua mão com nosso aplicativo exclusivo, focado em seus objetivos e acompanhamento de progresso.</p>
+          </div>
+          <div class="bg-secondary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect animate-zoomIn delay-200">
+            <h3 class="text-2xl sm:text-3xl font-semibold text-accent-blue mb-4 flex items-center"><i class="bi bi-person-badge-fill text-4xl mr-3"></i>Consultoria MPO</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Personal online por apenas R$49,90 mensais, para acompanhar sua evolução onde quer que você esteja.</p>
+          </div>
+          <div class="bg-secondary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect animate-zoomIn delay-300">
+            <h3 class="text-2xl sm:text-3xl font-semibold text-accent-blue mb-4 flex items-center"><i class="bi bi-bandaid-fill text-4xl mr-3"></i>Desconto com Nutricionistas</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Parcerias exclusivas com nutricionistas para planos de dieta personalizados e acompanhamento completo de sua alimentação.</p>
+          </div>
+          <div class="bg-secondary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect animate-zoomIn delay-400">
+            <h3 class="text-2xl sm:text-3xl font-semibold text-accent-blue mb-4 flex items-center"><i class="bi bi-graph-up-arrow text-4xl mr-3"></i>Avaliação Completa Gratuita</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Primeira avaliação gratuita com aferição de medidas, bioimpedância e avaliação postural para iniciar sua jornada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="py-20 px-4 bg-secondary-dark animate-on-scroll">
+      <div class="max-w-screen-xl mx-auto text-center">
+        <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4 section-title animate-slideInBottom">Nossos Planos</h2>
+        <p class="text-base sm:text-xl text-text-lighter mb-16 animate-slideInBottom delay-200">Escolha o plano que melhor se adapta aos seus objetivos e comece a transformar sua vida hoje mesmo!</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10"> <div class="bg-primary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect flex flex-col justify-between animate-zoomIn delay-200">
+            <div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white mb-5">Plano Mensal</h3>
+                <p class="text-accent-blue text-4xl sm:text-5xl font-extrabold mb-3">R$97<span class="text-xl sm:text-2xl font-medium">/mês</span></p>
+                <p class="text-accent-green mb-6 text-sm sm:text-base font-semibold">Recorrente: R$90,00/mês</p>
+                <ul class="text-left text-gray-400 mt-6 space-y-4 text-base sm:text-lg">
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Musculação ou Treinamento Funcional</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Acesso de segunda a segunda</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> App para acompanhamento de treino</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Suporte total dos professores</li>
+                </ul>
+            </div>
+            <button type="button" class="mt-10 w-full text-white bg-accent-blue hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 font-bold rounded-full text-base sm:text-lg px-6 py-3 text-center transition-all duration-300 ease-in-out ripple-effect shadow-md hover:shadow-xl">
+                Assinar Plano
+            </button>
+          </div>
+          <div class="bg-primary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect flex flex-col justify-between animate-zoomIn delay-300">
+            <div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white mb-5">Plano Life</h3>
+                <p class="text-accent-blue text-4xl sm:text-5xl font-extrabold mb-3">R$119<span class="text-xl sm:text-2xl font-medium">,90/mês</span></p>
+                <p class="text-accent-green mb-6 text-sm sm:text-base font-semibold">Recorrente: R$109,90/mês</p>
+                <ul class="text-left text-gray-400 mt-6 space-y-4 text-base sm:text-lg">
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Musculação ou Funcional com Ritmos</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Aulas de dança quartas e sábados</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Acesso de segunda a segunda</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> App para acompanhamento de treino</li>
+                </ul>
+            </div>
+            <button type="button" class="mt-10 w-full text-white bg-accent-blue hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 font-bold rounded-full text-base sm:text-lg px-6 py-3 text-center transition-all duration-300 ease-in-out ripple-effect shadow-md hover:shadow-xl">
+                Assinar Plano
+            </button>
+          </div>
+          <div class="bg-primary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect flex flex-col justify-between animate-zoomIn delay-400">
+            <div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white mb-5">Plano Life Premium</h3>
+                <p class="text-accent-blue text-4xl sm:text-5xl font-extrabold mb-3">R$149<span class="text-xl sm:text-2xl font-medium">,90/mês</span></p>
+                <p class="text-accent-green mb-6 text-sm sm:text-base font-semibold">Recorrente: R$139,90/mês</p>
+                <ul class="text-left text-gray-400 mt-6 space-y-4 text-base sm:text-lg">
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Musculação + Funcional + Ritmos</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Aulas de dança quartas e sábados</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Acesso de segunda a segunda</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> App para acompanhamento de treino</li>
+                </ul>
+            </div>
+            <button type="button" class="mt-10 w-full text-white bg-accent-blue hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 font-bold rounded-full text-base sm:text-lg px-6 py-3 text-center transition-all duration-300 ease-in-out ripple-effect shadow-md hover:shadow-xl">
+                Assinar Plano
+            </button>
+          </div>
+          <div class="bg-primary-dark p-8 rounded-2xl border border-gray-800 card-hover-effect flex flex-col justify-between animate-zoomIn delay-500">
+            <div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white mb-5">Plano Trimestral</h3>
+                <p class="text-accent-blue text-4xl sm:text-5xl font-extrabold mb-3">R$260<span class="text-xl sm:text-2xl font-medium">/trimestre</span></p>
+                <p class="text-gray-500 mb-6 text-sm sm:text-base font-medium">Economize ao se comprometer!</p>
+                <ul class="text-left text-gray-400 mt-6 space-y-4 text-base sm:text-lg">
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Musculação ou Treinamento Funcional</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Acesso de segunda a segunda</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> App para acompanhamento de treino</li>
+                  <li class="flex items-center"><i class="bi bi-check-circle-fill text-accent-blue mr-3"></i> Suporte total dos professores</li>
+                </ul>
+            </div>
+            <button type="button" class="mt-10 w-full text-white bg-accent-blue hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 font-bold rounded-full text-base sm:text-lg px-6 py-3 text-center transition-all duration-300 ease-in-out ripple-effect shadow-md hover:shadow-xl">
+                Assinar Plano
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="py-20 px-4 bg-gradient-to-br-custom from-secondary-dark to-primary-dark animate-on-scroll">
+      <div class="max-w-screen-xl mx-auto text-center">
+        <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4 section-title animate-slideInBottom">Depoimentos e Conquistas</h2>
+        <p class="text-base sm:text-xl text-text-lighter mb-16 animate-slideInBottom delay-200">Veja o que nossos alunos e parceiros dizem sobre a Life Balance e nossas conquistas!</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div class="bg-primary-dark p-8 rounded-2xl border border-gray-800 shadow-xl flex flex-col items-center card-hover-effect animate-zoomIn delay-200">
+            <img class="w-24 h-24 rounded-full mb-4 object-cover border-4 border-accent-blue" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/karen-nelson.png" alt="Profile Picture">
+            <p class="text-base sm:text-lg text-gray-300 italic mb-4">"A Life Balance transformou minha rotina! Os treinos são desafiadores e o ambiente é muito acolhedor."</p>
+            <div class="flex items-center mb-2">
+              <i class="bi bi-star-fill text-yellow-400"></i>
+              <i class="bi bi-star-fill text-yellow-400"></i>
+              <i class="bi bi-star-fill text-yellow-400"></i>
+              <i class="bi bi-star-fill text-yellow-400"></i>
+              <i class="bi bi-star-half text-yellow-400"></i>
+            </div>
+            <h4 class="text-xl font-semibold text-white">Maria Silva</h4>
+            <p class="text-gray-400 text-sm">Aluna dedicada</p>
+          </div>
+
+          <div class="bg-primary-dark p-8 rounded-2xl border border-gray-800 shadow-xl flex flex-col items-center card-hover-effect animate-zoomIn delay-300">
+            <img class="w-24 h-24 rounded-full mb-4 object-cover border-4 border-accent-blue" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/jese-leos.png" alt="Profile Picture">
+            <p class="text-base sm:text-lg text-gray-300 italic mb-4">"O acompanhamento via app é excelente e as aulas de ritmos são pura energia! Recomendo a todos."</p>
+            <div class="flex items-center mb-2">
+              <i class="bi bi-star-fill text-yellow-400"></i>
+              <i class="bi bi-star-fill text-yellow-400"></i>
+              <i class="bi bi-star-fill text-yellow-400"></i>
+              <i class="bi bi-star-fill text-yellow-400"></i>
+              <i class="bi bi-star-fill text-yellow-400"></i>
+            </div>
+            <h4 class="text-xl font-semibold text-white">João Oliveira</h4>
+            <p class="text-gray-400 text-sm">Entusiasta Fitness</p>
+          </div>
+
+          <div class="bg-primary-dark p-8 rounded-2xl border border-gray-800 shadow-xl flex flex-col items-center card-hover-effect animate-zoomIn delay-400">
+            <i class="bi bi-award-fill text-yellow-500 text-6xl mb-4"></i>
+            <h4 class="text-2xl font-bold text-white mb-2">Prêmio Excelência Fit 2023</h4>
+            <p class="text-base sm:text-lg text-gray-300 text-center">Reconhecimento como a melhor academia de bem-estar na região de Mongaguá, SP.</p>
+            <span class="text-sm text-gray-500 mt-2">Concedido por: Federação de Fitness Local</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours" class="py-20 px-4 bg-secondary-dark animate-on-scroll">
+      <div class="max-w-screen-lg mx-auto text-center">
+        <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4 section-title animate-slideInBottom">Horário de Funcionamento</h2>
+        <p class="text-base sm:text-xl text-text-lighter mb-16 animate-slideInBottom delay-200">
+            Prezamos pela sua flexibilidade! Nossos horários foram pensados para se encaixar na sua rotina,
+            permitindo que você treine quando for melhor para você.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-8">
+          <div class="bg-primary-dark text-white p-8 rounded-2xl shadow-xl flex items-center border border-gray-800 card-hover-effect animate-zoomIn delay-200">
+            <i class="bi bi-calendar-check-fill text-accent-blue text-5xl mr-5"></i>
+            <div>
+              <h3 class="text-2xl font-semibold">Segunda a Sexta</h3>
+              <p class="text-gray-300 text-lg">06:00 - 22:00</p>
+            </div>
+          </div>
+          <div class="bg-primary-dark text-white p-8 rounded-2xl shadow-xl flex items-center border border-gray-800 card-hover-effect animate-zoomIn delay-300">
+            <i class="bi bi-calendar-check-fill text-accent-blue text-5xl mr-5"></i>
+            <div>
+              <h3 class="text-2xl font-semibold">Sábado</h3>
+              <p class="text-gray-300 text-lg">07:00 - 18:00</p>
+            </div>
+          </div>
+          <div class="bg-primary-dark text-white p-8 rounded-2xl shadow-xl flex items-center border border-gray-800 card-hover-effect animate-zoomIn delay-400">
+            <i class="bi bi-calendar-check-fill text-accent-blue text-5xl mr-5"></i>
+            <div>
+              <h3 class="text-2xl font-semibold">Domingo</h3>
+              <p class="text-gray-300 text-lg">08:00 - 12:00</p>
+            </div>
+          </div>
+          <div class="bg-primary-dark text-white p-8 rounded-2xl shadow-xl flex items-center border border-gray-800 card-hover-effect animate-zoomIn delay-500">
+            <i class="bi bi-calendar-check-fill text-accent-blue text-5xl mr-5"></i>
+            <div>
+              <h3 class="text-2xl font-semibold">Feriados</h3>
+              <p class="text-gray-300 text-lg">07:00 - 13:00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 px-4 bg-gradient-to-br-custom from-primary-dark to-secondary-dark animate-on-scroll">
+      <div class="max-w-screen-lg mx-auto text-center">
+        <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4 section-title animate-slideInBottom">Entre em Contato</h2>
+        <p class="mt-8 text-base sm:text-xl text-text-light animate-slideInBottom delay-200">Tem alguma dúvida ou quer saber mais? Fale conosco ou venha nos visitar!</p>
+        
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div class="space-y-8 text-base sm:text-xl text-left lg:text-center">
+              <p class="text-gray-300 flex items-center justify-center lg:justify-start animate-fadeIn delay-300">
+                <i class="bi bi-phone-fill text-accent-blue text-3xl sm:text-4xl mr-4"></i>
+                Telefone: <a href="tel:+5513996656590" class="ml-2 hover:text-accent-blue transition duration-300">(13) 99665-6590</a>
+              </p>
+              <p class="text-gray-300 flex items-center justify-center lg:justify-start animate-fadeIn delay-400">
+                <i class="bi bi-envelope-fill text-accent-blue text-3xl sm:text-4xl mr-4"></i>
+                Email: <a href="mailto:contato@lifebalance.com.br" class="ml-2 hover:text-accent-blue transition duration-300">contato@lifebalance.com.br</a>
+              </p>
+              <p class="text-gray-300 flex items-center justify-center lg:justify-start animate-fadeIn delay-500">
+                <i class="bi bi-instagram text-accent-blue text-3xl sm:text-4xl mr-4"></i>
+                Instagram:
+                <a href="https://instagram.com/lifebalance" target="_blank" class="ml-2 text-accent-blue hover:underline transition duration-300">@lifebalance</a>
+              </p>
+              <p class="text-gray-300 flex items-center justify-center lg:justify-start animate-fadeIn delay-550">
+                <i class="bi bi-geo-alt-fill text-accent-blue text-3xl sm:text-4xl mr-4"></i>
+                Endereço: Rua Exemplo, 123 - Centro, Mongaguá - SP
+              </p>
+              <div class="mt-12 flex justify-center lg:justify-start animate-fadeIn delay-600">
+                  <a href="https://wa.me/13996656590"
+                    class="inline-flex justify-center items-center py-3 px-8 text-lg sm:text-xl font-bold text-center text-white rounded-full bg-accent-green hover:bg-green-600 focus:ring-4 focus:ring-green-300 transition-all duration-300 ease-in-out ripple-effect shadow-xl hover:shadow-2xl animate-pulseButton"
+                    target="_blank">
+                    Fale conosco no WhatsApp <i class="bi bi-whatsapp text-lg sm:text-2xl ms-3"></i>
+                  </a>
+              </div>
+            </div>
+            
+            <div class="w-full h-80 lg:h-96 rounded-2xl overflow-hidden shadow-2xl border border-gray-800 animate-zoomIn delay-400">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1170.835840332824!2d-46.63412536854188!3d-23.55052026194411!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5a218f7f502b%3A0x7d28e7e1f4d9b922!2sRua%20Exemplo%2C%20123%20-%20Centro%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001010-000!5e0!3m2!1spt-BR!2sbr!4v1717978250280!5m2!1spt-BR!2sbr"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <button id="botaoTopo" onclick="voltarAoTopo()" title="Voltar ao topo">
+      <i class="bi bi-arrow-up"></i>
+    </button>
+    <a href="https://wa.me/13996656590" target="_blank" id="botaoWhatsapp" title="Fale conosco pelo WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <footer class="bg-primary-dark text-text-lighter py-10 px-4 border-t border-gray-800 shadow-inner">
+      <div class="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+        <div class="flex flex-col items-center md:items-start">
+          <a href="#" class="flex items-center space-x-3 mb-4">
+            <img src="/static/img/Logo.png" class="h-10" alt="Logo Life Balance" />
+            <span class="self-center text-3xl font-extrabold text-accent-blue">Life Balance</span>
+          </a>
+          <p class="text-sm text-gray-400">Sua jornada de transformação começa aqui.</p>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-bold text-white mb-4">Links Rápidos</h3>
+          <ul class="space-y-2">
+            <li><a href="#home" class="hover:text-accent-blue transition-colors duration-200">Início</a></li>
+            <li><a href="#about" class="hover:text-accent-blue transition-colors duration-200">Sobre Nós</a></li>
+            <li><a href="#services" class="hover:text-accent-blue transition-colors duration-200">Nossos Serviços</a></li>
+            <li><a href="#pricing" class="hover:text-accent-blue transition-colors duration-200">Planos e Preços</a></li>
+            <li><a href="#testimonials" class="hover:text-accent-blue transition-colors duration-200">Depoimentos</a></li>
+            <li><a href="#contact" class="hover:text-accent-blue transition-colors duration-200">Contato</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col items-center md:items-end">
+          <h3 class="text-lg font-bold text-white mb-4">Conecte-se Conosco</h3>
+          <div class="flex space-x-4 mb-6">
+            <a href="https://facebook.com/lifebalance" target="_blank" class="text-gray-400 hover:text-accent-blue transition-colors duration-200 text-3xl">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="https://instagram.com/lifebalance" target="_blank" class="text-gray-400 hover:text-accent-blue transition-colors duration-200 text-3xl">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://youtube.com/lifebalance" target="_blank" class="text-gray-400 hover:text-accent-blue transition-colors duration-200 text-3xl">
+              <i class="bi bi-youtube"></i>
+            </a>
+            <a href="https://wa.me/13996656590" target="_blank" class="text-gray-400 hover:text-accent-green transition-colors duration-200 text-3xl">
+              <i class="bi bi-whatsapp"></i>
+            </a>
+          </div>
+          <p class="text-sm text-gray-500 mt-auto">© 2024 Life Balance. Todos os direitos reservados.</p>
+          <p class="text-xs text-gray-600 mt-1">Desenvolvido com paixão e movimento em Mongaguá, SP.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.4.1/dist/flowbite.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Smooth scroll para links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const navbar = document.querySelector('nav');
+                    let offset = navbar.offsetHeight; // Altura da navbar
+
+                    window.scrollTo({
+                        top: targetElement.offsetTop - offset,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Observer para as animações de aparição ao scroll
+        const sections = document.querySelectorAll('.animate-on-scroll');
+
+        const observerOptions = {
+            root: null, // viewport
+            rootMargin: '0px',
+            threshold: 0.1 // % do elemento visível para acionar
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    const children = entry.target.querySelectorAll('[class*="delay-"], [class*="animate-"]');
+                    children.forEach(child => {
+                        // Verifica se a animação já foi aplicada para evitar re-gatilho desnecessário
+                        if (child.dataset.animated) return;
+
+                        const delayClass = Array.from(child.classList).find(cls => cls.startsWith('delay-'));
+                        let delayValue = 0;
+                        if (delayClass) {
+                            delayValue = parseInt(delayClass.replace('delay-', '')) / 1000; // em segundos
+                        }
+
+                        // Aplica a animação baseada nas classes Tailwind customizadas
+                        if (child.classList.contains('animate-slideInBottom')) {
+                            child.style.animation = `slideInBottom 0.8s ease-out forwards ${delayValue}s`;
+                        } else if (child.classList.contains('animate-zoomIn')) {
+                            child.style.animation = `zoomIn 0.8s ease-out forwards ${delayValue}s`;
+                        } else if (child.classList.contains('animate-fadeIn')) {
+                            child.style.animation = `fadeIn 0.8s ease-out forwards ${delayValue}s`;
+                        }
+                        child.dataset.animated = 'true'; // Marca como animado
+                    });
+                } else {
+                    // Opcional: Reseta o estado se quiser que os elementos re-animem quando rolados de volta à vista
+                    // entry.target.classList.remove('is-visible');
+                    // entry.target.querySelectorAll('[class*="delay-"], [class*="animate-"]').forEach(child => {
+                    //     child.style.animation = 'none';
+                    //     child.dataset.animated = ''; // Reseta a flag
+                    // });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Botões flutuantes (scroll to top e WhatsApp)
+        const botaoTopo = document.getElementById("botaoTopo");
+        const botaoWhatsapp = document.getElementById("botaoWhatsapp");
+
+        function toggleFloatingButtons() {
+            if (window.scrollY > 300) {
+                botaoTopo.style.display = "flex";
+                botaoWhatsapp.style.display = "flex";
+            } else {
+                botaoTopo.style.display = "none";
+                botaoWhatsapp.style.display = "none";
+            }
+        }
+
+        window.addEventListener("scroll", toggleFloatingButtons);
+        toggleFloatingButtons(); // Chama na carga da página
+
+        window.voltarAoTopo = function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Efeito de ripple para botões
+        document.querySelectorAll('.ripple-effect').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                button.appendChild(ripple);
+
+                ripple.addEventListener('animationend', function() {
+                    ripple.remove();
+                });
+            });
+        });
+    });
+  </script>
+</body>
+</html>
